@@ -266,11 +266,10 @@ detail, but such a detail can never be the sentence.
 declaring `space`, so the call emits nothing and looks dead. Deleting those calls reshuffles every
 later random value in that theme; it silently redrew 27 banners. Do not tidy them away.
 
-**Parallel renders can commit someone else's drawing.** Chrome is invoked with no
-`--user-data-dir`, so concurrent agents share the default profile and `--screenshot` can return a
-sibling's page. One agent's render came back as a different agent's banner with its own SVG correct
-on disk. If several of you are rendering, eyeball every raster after its final render, or render
-serially.
+**Parallel renders used to commit someone else's drawing.** Chrome ran on the shared default
+profile, so `--screenshot` could return a sibling agent's page while its own SVG sat correct on
+disk. Each run now gets its own `--user-data-dir` under its scratch directory, with pixel-identical
+output. Still eyeball every raster after its final render when several agents are working.
 
 **`--force` invalidates every theme's cache, not just the named ones.** The next plain run then
 silently re-renders everything, which is how a verified raster gets replaced by an unverified one.

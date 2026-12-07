@@ -197,6 +197,9 @@ const cache = (() => {
 const chrome = findChrome();
 checkPillow();
 const scratch = mkdtempSync(join(tmpdir(), 'valkey-headers-'));
+// A profile of this run's own. With the default shared one, concurrent runs (parallel
+// agents) had --screenshot hand back a sibling's page.
+const profile = join(scratch, 'chrome-profile');
 let rendered = 0;
 let skipped = 0;
 
@@ -240,6 +243,7 @@ try {
       chrome,
       [
         '--headless',
+        `--user-data-dir=${profile}`,
         '--disable-gpu',
         '--hide-scrollbars',
         '--force-device-scale-factor=2',
@@ -263,6 +267,7 @@ try {
       chrome,
       [
         '--headless',
+        `--user-data-dir=${profile}`,
         '--disable-gpu',
         '--hide-scrollbars',
         '--force-device-scale-factor=2',
