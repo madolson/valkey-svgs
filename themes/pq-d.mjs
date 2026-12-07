@@ -56,22 +56,27 @@ function overlay(r) {
   const L = [cx - d / 2, cy];
   const Rt = [cx + d / 2, cy];
   const ends = [[cx - R + 0, cy], [cx + R, cy]];
-  const inside = ([ox, oy], x, y) => Math.hypot(x - ox, y - oy) < R - P * 0.45;
+  const dist = ([ox, oy], x, y) => Math.hypot(x - ox, y - oy);
+  // Noise is kept off both outlines by a mark's reach plus a gap: a square's corner
+  // with its stroke, a dot's radius.
+  const offSq = (S / 2 + 1.5) * Math.SQRT2 + 8;
+  const offDt = 6.5 + 8;
+  const offLit = (S / 2 + 1.7) * Math.SQRT2 + 4; // the padlock fills the overlap, so a smaller gap
   const MARK_H = 176; // enlarged on review from 116, so the server reads at banner size
   const keep = [96, MARK_H * 0.73]; // noise kept clear of the client glyph and of the mark
   const clear = (x, y) => ends.every(([ex, ey], k) => Math.hypot(x - ex, y - ey) > keep[k]);
 
-  // The figure, its body centred on the line the client and the mark sit on. Centring
-  // the whole grid put the lock visibly low: the shackle is hollow, so the weight is
-  // all in the body, which sat two rows under that line.
+  // The figure, its box centred in the overlap. Lifted to put its body on the line the
+  // client and the mark sit on, it read as sitting high in the overlap.
   const fw = LOCK[0].length;
-  const LIFT = 2; // rows
-  const fig = (i, j) => LOCK[j + Math.floor(LOCK.length / 2) + LIFT]?.[i + Math.floor(fw / 2)] === 'X';
+  const fh = LOCK.length;
+  const fig = (i, j) => LOCK[j + Math.floor(fh / 2)]?.[i + Math.floor(fw / 2)] === 'X';
 
   const squares = [];
   const dots = [];
   const lit = [];
   const litDots = [];
+  let litOff = Infinity;
   const sq = (x, y, op) => `<rect x="${n(x - S / 2)}" y="${n(y - S / 2)}" width="${S}" height="${S}" rx="3"${op ? ` opacity="${n(op)}"` : ''}/>`;
   const dt = (x, y, op) => `<circle cx="${n(x)}" cy="${n(y)}" r="6.5"${op ? ` opacity="${n(op)}"` : ''}/>`;
   const span = Math.ceil((R + d) / P);
@@ -79,19 +84,21 @@ function overlay(r) {
     for (let i = -span; i <= span; i++) {
       const x = cx + i * P;
       const y = cy + j * P;
-      const A = inside(L, x, y);
-      const B = inside(Rt, x, y);
+      const dA = dist(L, x, y);
+      const dB = dist(Rt, x, y);
       const t = r();
       const op = 0.32 + r() * 0.24;
-      if (A && B) {
-        if (fig(i, j)) lit.push(sq(x, y)), litDots.push(dt(x, y));
-      } else if (A) {
-        if (t < 0.5 && clear(x, y)) squares.push(sq(x, y, op));
-      } else if (B) {
-        if (t < 0.5 && clear(x, y)) dots.push(dt(x, y, op));
+      if (fig(i, j)) {
+        lit.push(sq(x, y)), litDots.push(dt(x, y));
+        litOff = Math.min(litOff, R - offLit - dA, R - offLit - dB);
+      } else if (t < 0.5 && clear(x, y)) {
+        if (dA < R - offSq && dB > R + offSq) squares.push(sq(x, y, op));
+        else if (dB < R - offDt && dA > R + offDt) dots.push(dt(x, y, op));
       }
     }
   }
+
+  if (litOff < 0) throw new Error(`overlay: the padlock crosses an outline by ${n(-litOff)}`);
 
   return [
     `  <ellipse cx="${cx}" cy="${cy}" rx="220" ry="290" fill="url(#h-mint)" opacity="0.35"/>`,
