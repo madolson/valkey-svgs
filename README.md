@@ -619,6 +619,21 @@ ai-advisory-surge-sieve        — coral marks the reports that got through, but
 atomic-slot-migration-quiet    — the lens is given the frame, which is the exact fault that deleted slot-migration-lens, and it restates atomic-slot-migration (P2, P1)
 ```
 
+Post-quantum key exchange round, 2026-12-07. `pq-kex-mirror` and `pq-kex-swap` kept.
+
+```
+pq-kex-interlock    — two keys meeting bit to bit, teeth meshed: blind-read as "a two-ended key", one object, not two parties agreeing
+pq-kex-loop         — two keys trading places on one loop around the mark: read as "keys routed through a central system", the mark a waypoint
+pq-kex-swap / bare  — the swap without trails: read as "a pair of related keys", no direction at all
+pq-kex-swap / facing — teeth facing inward: the reader "could not tell whether the keys are meant to interlock"
+pq-kex-trade        — the client and the mark drawn as endpoints, one key on each of two lanes: still "pair, exchange or rotation", and a thinner banner saying the swap's sentence (P1)
+```
+
+An empty bow blind-read as "unfinished" and "unassigned" in both kept themes, so the client's
+bow holds an application window. Two keys pointing opposite ways is ambiguous between a pair,
+an exchange and a rotation however the direction is cued; the mirror's "same key at both ends"
+is the reading that lands every time.
+
 ## Licence
 
 Code and generated artwork are Apache-2.0. See [LICENSE](LICENSE).

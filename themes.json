@@ -1,6 +1,6 @@
 {
   "generatedBy": "generate.mjs",
-  "count": 41,
+  "count": 43,
   "themes": [
     {
       "name": "community",
@@ -573,6 +573,34 @@
       "svg": "svg/dual-cert-tls.svg",
       "captioned": false,
       "caption": "Dual TLS certificates",
+      "space": false,
+      "experimental": false
+    },
+    {
+      "name": "pq-kex-swap",
+      "title": "Secure your Valkey clients with Post Quantum Cryptography",
+      "desc": "Two large glowing green keys passing each other in opposite directions with short light trails behind their bows, the upper one holding an application window in its bow and heading right, the lower one holding the white Valkey hexagon mark and heading left, representing a client and the server trading keys to set up a post-quantum session. The title \"Secure your Valkey clients with Post Quantum Cryptography\" is set on solid light blocks in the lower left.",
+      "motif": "Two keys passing each other, one each way",
+      "useFor": "Post-quantum key exchange, TLS handshakes, client security",
+      "image": "images/pq-kex-swap.webp",
+      "plain": "images/plain/pq-kex-swap.webp",
+      "svg": "svg/pq-kex-swap.svg",
+      "captioned": false,
+      "caption": "Secure your Valkey clients with Post Quantum Cryptography",
+      "space": false,
+      "experimental": false
+    },
+    {
+      "name": "pq-kex-mirror",
+      "title": "Secure your Valkey clients with Post Quantum Cryptography",
+      "desc": "Two identical green keys hanging bit-down from the two ends of one glowing wire, the left holding an application window in its bow and the right holding the white Valkey hexagon mark, representing a client and the server arriving at the same post-quantum session key. The title \"Secure your Valkey clients with Post Quantum Cryptography\" is set on solid light blocks in the lower left.",
+      "motif": "The same key at both ends of one wire",
+      "useFor": "Post-quantum key exchange, shared secrets, client security",
+      "image": "images/pq-kex-mirror.webp",
+      "plain": "images/plain/pq-kex-mirror.webp",
+      "svg": "svg/pq-kex-mirror.svg",
+      "captioned": false,
+      "caption": "Secure your Valkey clients with Post Quantum Cryptography",
       "space": false,
       "experimental": false
     }
