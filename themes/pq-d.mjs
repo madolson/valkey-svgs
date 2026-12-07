@@ -57,7 +57,9 @@ function overlay(r) {
   const Rt = [cx + d / 2, cy];
   const ends = [[cx - R + 0, cy], [cx + R, cy]];
   const inside = ([ox, oy], x, y) => Math.hypot(x - ox, y - oy) < R - P * 0.45;
-  const clear = (x, y) => ends.every(([ex, ey]) => Math.hypot(x - ex, y - ey) > 96);
+  const MARK_H = 176; // enlarged on review from 116, so the server reads at banner size
+  const keep = [96, MARK_H * 0.73]; // noise kept clear of the client glyph and of the mark
+  const clear = (x, y) => ends.every(([ex, ey], k) => Math.hypot(x - ex, y - ey) > keep[k]);
 
   // The figure, centred on the overlap.
   const fw = LOCK[0].length;
@@ -98,8 +100,8 @@ function overlay(r) {
     `  <g fill="${C.mint}" fill-opacity="0.12" stroke="${C.mint}" stroke-width="3.4">${lit.join('')}</g>`,
     `  <g fill="${C.mint}">${litDots.join('')}</g>`,
     `  <g>${client(ends[0][0], cy)}</g>`,
-    `  <circle cx="${ends[1][0]}" cy="${cy}" r="84" fill="url(#scrim)"/>`,
-    `  <g>${mark(ends[1][0], cy, 116)}</g>`,
+    `  <circle cx="${ends[1][0]}" cy="${cy}" r="${n(MARK_H * 0.72)}" fill="url(#scrim)"/>`,
+    `  <g>${mark(ends[1][0], cy, MARK_H)}</g>`,
   ].join('\n');
 }
 
