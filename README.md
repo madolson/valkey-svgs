@@ -634,6 +634,32 @@ bow holds an application window. Two keys pointing opposite ways is ambiguous be
 an exchange and a rotation however the direction is cued; the mirror's "same key at both ends"
 is the reading that lands every time.
 
+Second post-quantum round, four agents in parallel, 2026-12-07. Eight candidates kept for review:
+`pq-a-tunnel`, `pq-a-shell`, `pq-b-locked`, `pq-b-sealed`, `pq-c-bounce`, `pq-c-no-signal`,
+`pq-d-overlay`, `pq-d-converge`. Dropped on the way:
+
+```
+pq-a-shell / thin rings       — small gaps in thin rings read as "a dashed ring"
+pq-a-shell / far shards       — shards thrown wide read as debris unconnected to the ring
+pq-a-shell / no splash        — a beam with no splash on the mint ring read as breaking through to the core, the opposite sentence
+pq-a-shell / glancing streaks — streaks at a shallow angle formed an arrowhead aimed at the ring
+pq-b-sheaths (three versions) — a sleeve around a lane reads as a pipe, never as protection; coral strikes on it read as blockers or rate limits
+pq-b-bubbles                  — clients in glossy bubbles read as a hub with clients, the bubbles as decoration
+pq-b-sealed / no seal         — an envelope left to right read as "a terminal sends a message"; a gold seal read as "signed", a mint one fixed it
+pq-c-static                   — a lens over the line with static inside read as "inspecting or transforming data in transit"
+pq-c-eye (four rounds)        — an eye on, above or across the line reads as a scanner, monitoring, or "monitored access"
+pq-c-tunnel                   — an eye over a sealed tube read as "a pipe or filter that an eye watches"
+pq-c-dissolve                 — a probe crumbling at the sleeve read as "injecting or extracting?"
+pq-c-hollow                   — a tapped row of empty packets read as a fork, a leak or a replica
+pq-c-atom                     — the atom is the React logo
+pq-d-token                    — a disc split on a jagged seam read as one thing divided, the opposite of two fitting together
+pq-d-weave                    — two thread bundles woven into one patch read as streams interlaced, or with endpoints, as a mesh in a pipeline
+pq-d-slats                    — a padlock assembled from alternating rows read as data flowing through a lock
+```
+
+Putting the client and the mark at the two ends of a line turns almost any figure into a pipeline
+or a hub. Only the overlap kept them reading as two parties sharing one thing.
+
 ## Licence
 
 Code and generated artwork are Apache-2.0. See [LICENSE](LICENSE).
