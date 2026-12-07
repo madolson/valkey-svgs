@@ -52,7 +52,7 @@ function overlay(r) {
   const R = 300;
   const d = 260;
   const cx = 960;
-  const cy = 480;
+  const cy = 540; // the frame's centre: the plain copy is the featured image
   const L = [cx - d / 2, cy];
   const Rt = [cx + d / 2, cy];
   const ends = [[cx - R + 0, cy], [cx + R, cy]];
