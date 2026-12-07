@@ -1,4 +1,4 @@
-import { C, mark, n } from '../lib/core.mjs';
+import { C, dot, frameBox, mark, n } from '../lib/core.mjs';
 
 // ------------------------------------------------------ post-quantum key exchange
 //
@@ -126,9 +126,116 @@ function pqKexMirror() {
   ].join('\n');
 }
 
+// ------------------------------------------------------------- the lattice key
+//
+// One key, the server's, cut from a lattice. ML-KEM, the post-quantum key exchange,
+// is built on lattice problems, so the key's material is a lattice of lit points
+// rather than a solid. Six treatments of the same figure, for choosing between.
+//
+// Idea: Valkey's key. Every blind read of all six said "a key with the logo in its
+// bow: access, security", and every one called the lattice decorative fill, so the
+// lattice is detail that says post-quantum only to readers who already know.
+// Focal: the key, the largest and only haloed thing in the frame.
+//
+// Placement is shared by the horizontal ones: centred left to right, its axis a
+// little above the middle so the enlarged title fits under the bit, and the bow on
+// the right where the title's blocks never reach.
+
+const LK = {
+  bow: [1250, 462],
+  // Teeth cut deep: at a third of the depth a tooth is one lattice row, and one row
+  // of points vanishes at banner size.
+  spec: { R: 240, hole: 132, s: 70, len: 856, bit: 360, teeth: [1, 0.45, 0.9, 0.35, 0.8], depth: 130 },
+  pitch: 30,
+};
+
+// Points of a triangular lattice in the key's own coordinates, so its rows run
+// along the shaft. `world` maps a local point to the frame, for culling the field
+// to what is visible.
+function latticeAround({ bow, deg, flip, spec, pitch }, reach) {
+  const t = (deg * Math.PI) / 180;
+  const f = flip ? -1 : 1;
+  const world = ([x, y]) => [bow[0] + x * Math.cos(t) - f * y * Math.sin(t), bow[1] + x * Math.sin(t) + f * y * Math.cos(t)];
+  const h = (pitch * Math.sqrt(3)) / 2;
+  const pts = [];
+  for (let j = -Math.ceil(reach / h); j <= Math.ceil(reach / h); j++) {
+    for (let i = -Math.ceil(reach / pitch) - 1; i <= Math.ceil(reach / pitch) + 1; i++) {
+      const x = i * pitch + (j & 1 ? pitch / 2 : 0);
+      const y = j * h;
+      pts.push({ x, y, i, j, w: world([x, y]) });
+    }
+  }
+  return { pts, world, h };
+}
+
+// The lattice key in one of its treatments.
+//   inside   outline, lattice points inside it
+//   field    the same, over a faint lattice that fills the frame
+//   points   no outline at all: the key is only where the lattice is lit
+//   mesh     outline, the lattice drawn as its triangulation inside it
+function latticeKey(r, { mode, deg = 180, flip = true, bow = LK.bow, spec = LK.spec, pitch = LK.pitch, rad: dotR, frame }) {
+  const d = keyPath(spec);
+  const tf = `translate(${n(bow[0])} ${n(bow[1])}) rotate(${n(deg)})${flip ? ' scale(1 -1)' : ''}`;
+  const field = mode === 'field' || mode === 'points';
+  const reach = field ? 1500 : spec.len + 40;
+  const { pts, h } = latticeAround({ bow, deg, flip, spec, pitch }, reach);
+  const inFrame = ([x, y]) => x > frame.vx - 20 && x < frame.vx + frame.vw + 20 && y > frame.vy - 20 && y < frame.vy + frame.vh + 20;
+  const near = (p) => p.x > -spec.R - pitch && p.x < spec.len + pitch && Math.abs(p.y) < spec.R + spec.depth + pitch;
+
+  const out = [];
+  out.push(`  <defs><clipPath id="lk-clip"><path d="${d}" clip-rule="evenodd"/></clipPath></defs>`);
+  out.push(`  <ellipse cx="960" cy="${bow[1]}" rx="760" ry="330" fill="url(#h-mint)" opacity="0.3"/>`);
+
+  if (field) {
+    // The lattice the key is cut from, in the quiet register: small, cyan, and
+    // jittered per point so it breathes instead of reading as graph paper.
+    const dim = pts
+      .filter((p) => inFrame(p.w))
+      .map((p) => `<circle cx="${n(p.x)}" cy="${n(p.y)}" r="2.6" fill="${C.cyanLt}" opacity="${n(0.12 + r() * 0.16)}"/>`)
+      .join('');
+    out.push(`  <g transform="${tf}">${dim}</g>`);
+  }
+
+  const lit = pts.filter(near);
+  if (mode === 'mesh') {
+    // Each point joins its right-hand and two lower neighbours: every edge once.
+    const seg = [];
+    for (const p of lit) {
+      const dx = p.j & 1 ? pitch / 2 : -pitch / 2;
+      seg.push(`M ${n(p.x)} ${n(p.y)} L ${n(p.x + pitch)} ${n(p.y)}`);
+      seg.push(`M ${n(p.x)} ${n(p.y)} L ${n(p.x + dx)} ${n(p.y + h)}`);
+      seg.push(`M ${n(p.x)} ${n(p.y)} L ${n(p.x + dx + pitch)} ${n(p.y + h)}`);
+    }
+    out.push(
+      `  <g transform="${tf}"><g clip-path="url(#lk-clip)"><path d="${seg.join(' ')}" fill="none" stroke="${C.mint}" stroke-width="2.2" opacity="0.6"/></g></g>`
+    );
+  }
+  const rad = dotR ?? (mode === 'points' ? 6.4 : 5);
+  const dots = lit.map((p) => dot(p.x, p.y, rad, C.mint, 'mint', n(0.55 + r() * 0.45), 2.4)).join('');
+  out.push(`  <g transform="${tf}"><g clip-path="url(#lk-clip)">${dots}</g></g>`);
+
+  if (mode !== 'points') {
+    out.push(
+      `  <g transform="${tf}">` +
+        `<path d="${d}" fill="none" stroke="${C.mint}" stroke-width="20" opacity="0.3" filter="url(#blur8)" fill-rule="evenodd"/>` +
+        `<path d="${d}" fill="${C.mint}" fill-opacity="0.06" stroke="${C.mint}" stroke-width="7" stroke-linejoin="round" fill-rule="evenodd"/>` +
+        `</g>`
+    );
+  }
+  out.push(`  <circle cx="${n(bow[0])}" cy="${n(bow[1])}" r="${spec.hole}" fill="url(#scrim)"/>`);
+  out.push(`  <g>${mark(bow[0], bow[1], 184)}</g>`);
+  return out.join('\n');
+}
+
 const TITLE = 'Secure your Valkey clients with Post Quantum Cryptography';
 
 export const themes = [
   { name: 'pq-kex-swap', order: 41, seed: 91201, zoom: 1.12, center: [960, 485], title: TITLE, desc: 'Two large glowing green keys passing each other in opposite directions with short light trails behind their bows, the upper one holding an application window in its bow and heading right, the lower one holding the white Valkey hexagon mark and heading left, representing a client and the server trading keys to set up a post-quantum session.', art: pqKexSwap, motif: 'Two keys passing each other, one each way', use: 'Post-quantum key exchange, TLS handshakes, client security' },
   { name: 'pq-kex-mirror', order: 42, seed: 91203, zoom: 1.15, center: [960, 500], title: TITLE, desc: 'Two identical green keys hanging bit-down from the two ends of one glowing wire, the left holding an application window in its bow and the right holding the white Valkey hexagon mark, representing a client and the server arriving at the same post-quantum session key.', art: pqKexMirror, motif: 'The same key at both ends of one wire', use: 'Post-quantum key exchange, shared secrets, client security' },
+  { name: 'pq-lattice-key', order: 44, seed: 91210, zoom: 1.1, center: [960, 540], captionScale: 1.35, title: TITLE, desc: 'One large glowing green key lying across the frame, its bow on the right holding the white Valkey hexagon mark, its body filled with an even triangular lattice of lit points, representing a post-quantum key built on lattice cryptography.', art: (r, _o, t) => latticeKey(r, { mode: 'inside', frame: frameBox(t) }), motif: 'A key whose body is a lit lattice', use: 'Post-quantum cryptography, ML-KEM, TLS, client security' },
+  { name: 'pq-lattice-key-field', order: 45, seed: 91211, zoom: 1.1, center: [960, 540], captionScale: 1.35, title: TITLE, desc: 'One large glowing green key lying across a faint even lattice of points that fills the frame, the key cut from that lattice with its own points lit bright, its bow on the right holding the white Valkey hexagon mark, representing a post-quantum key built on lattice cryptography.', art: (r, _o, t) => latticeKey(r, { mode: 'field', frame: frameBox(t) }), motif: 'A key cut from a lattice that fills the frame', use: 'Post-quantum cryptography, ML-KEM, TLS, client security' },
+  { name: 'pq-lattice-key-points', order: 46, seed: 91212, zoom: 1.1, center: [960, 540], captionScale: 1.35, title: TITLE, desc: 'A faint even lattice of points filling the frame, with a large key shape picked out of it by lighting its points bright green and nothing else, no outline, the white Valkey hexagon mark sitting in the key\'s bow, representing a post-quantum key built on lattice cryptography.', art: (r, _o, t) => latticeKey(r, { mode: 'points', frame: frameBox(t) }), motif: 'A key that exists only as lit points in a lattice', use: 'Post-quantum cryptography, ML-KEM, TLS, client security' },
+  { name: 'pq-lattice-key-mesh', order: 47, seed: 91213, zoom: 1.1, center: [960, 540], captionScale: 1.35, title: TITLE, desc: 'One large glowing green key lying across the frame, its body a triangulated lattice of lit points joined by fine lines, its bow on the right holding the white Valkey hexagon mark, representing a post-quantum key built on lattice cryptography.', art: (r, _o, t) => latticeKey(r, { mode: 'mesh', frame: frameBox(t) }), motif: 'A key whose body is a triangulated lattice', use: 'Post-quantum cryptography, ML-KEM, TLS, client security' },
+  { name: 'pq-lattice-key-diagonal', order: 48, seed: 91214, zoom: 1.1, center: [960, 540], captionScale: 1.35, title: TITLE, desc: 'One large glowing green key on a falling diagonal, its bow at the upper left holding the white Valkey hexagon mark and its bit reaching down to the right with the teeth cut along its upper edge, its body filled with an even triangular lattice of lit points, representing a post-quantum key built on lattice cryptography.', art: (r, _o, t) => latticeKey(r, { mode: 'inside', deg: 18, flip: true, bow: [700, 360], spec: { ...LK.spec, R: 220, hole: 124, len: 800 }, frame: frameBox(t) }), motif: 'A key whose body is a lit lattice, on a diagonal', use: 'Post-quantum cryptography, ML-KEM, TLS, client security' },
+  { name: 'pq-lattice-key-coarse', order: 49, seed: 91215, zoom: 1.1, center: [960, 540], captionScale: 1.35, title: TITLE, desc: 'One large glowing green key lying across the frame, its body filled with a coarse triangular lattice of large lit points, its bow on the right holding the white Valkey hexagon mark, representing a post-quantum key built on lattice cryptography.', art: (r, _o, t) => latticeKey(r, { mode: 'inside', pitch: 46, rad: 8, frame: frameBox(t) }), motif: 'A key whose body is a coarse lit lattice', use: 'Post-quantum cryptography, ML-KEM, TLS, client security' },
 ];

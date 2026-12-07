@@ -196,6 +196,40 @@ One `node generate.mjs <theme>` writes all three. Which carries the title matter
 
 Check all three. The og crop takes height and can slice a motif the master showed whole.
 
+## One composition, with the title and without it
+
+The captioned and plain copies are the same art in the same frame: `zoom` and `center` apply to
+both. You cannot shift the motif aside for the title and centre it for the plain copy. Draw one
+composition that is centred on the plain copy and leaves the title's corner clear.
+
+The title sits in a fixed lower-left slot. `captionScale` on the theme enlarges it, padding and
+all, from the same corner (default 1). Use it when the title is long or two lines. For a two-line
+title, as fractions of the framed output:
+
+```
+top   = 0.925 - 0.163 * captionScale
+right = 0.05 + (textWidth(longest line, 62) + 44) * captionScale / 1920
+```
+
+| `captionScale` | top of a two-line title | right edge, 31-char line |
+| --- | --- | --- |
+| 1.0 | 76% | 56% |
+| 1.25 (`planet-ring`) | 72% | 69% |
+| 1.35 (`pq-lattice-key-*`) | 70.5% | 74% |
+| 1.5 | 68% | 82%, the narrow crop's edge |
+
+How to compose for both:
+
+- Centre the motif left to right on the ink centroid. The plain copy is the featured image and
+  has to stand on its own.
+- Put the heavy end (the mark, a bow, a panel) on the right, where the blocks never reach.
+- Keep everything that carries meaning above the title's top edge at your scale. Lanes, a field
+  and glow may run behind the blocks; they are opaque.
+- An axis a little above the middle (42% in `pq-lattice-key`) still reads as centred on the
+  plain copy and leaves room for a 1.35 title.
+- Look at `images/<t>.webp` and `images/plain/<t>.webp` full-frame as well as the crops. The
+  first shows a collision; the second shows a lopsided or top-heavy composition.
+
 ## Looking at the set
 
 ```sh
@@ -217,6 +251,14 @@ quotes it. That mistake voided a whole round of reads here.
 
 If the captions match, the metaphor works and the rest is polish. If not, the metaphor failed:
 redraw, do not explain. A banner that needs the post title is decoration.
+
+If `~/bin/vblind` is not installed, spawn one fresh subagent per image with only the file path.
+Copy the crop to a neutral name first (`/tmp/blind-<round>/x.png`): `pq-kex-swap-narrow.png`
+tells the reader the topic. One agent per image, so one caption cannot steer the next.
+
+A detail that needs domain knowledge always reads as texture. Six readers of `pq-lattice-key-*`
+called the lattice "decorative dotted fill"; none got post-quantum from it. That is fine for
+detail, but such a detail can never be the sentence.
 
 ## Traps that have actually cost work
 
@@ -307,6 +349,7 @@ through a submodule, so a theme is live once it is pushed and the pointer moves.
 - [ ] Motif fills 75-80% of the framed height; margins balanced on the ink centroid.
 - [ ] Both crops inspected as renders from a private path; nothing that matters is clipped.
 - [ ] All three artifacts checked: standalone, og with title, plain without.
+- [ ] The title fits at its `captionScale`, and the plain copy still looks centred.
 - [ ] Blind read on the plain narrow crop produced a caption matching the stated idea.
 - [ ] `node generate.mjs` twice in a row is a no-op; `git diff --stat` touches only your theme.
 - [ ] `desc` reads as usable alt text: it is the accessibility surface.
