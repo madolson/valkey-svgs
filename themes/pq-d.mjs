@@ -61,10 +61,12 @@ function overlay(r) {
   const keep = [96, MARK_H * 0.73]; // noise kept clear of the client glyph and of the mark
   const clear = (x, y) => ends.every(([ex, ey], k) => Math.hypot(x - ex, y - ey) > keep[k]);
 
-  // The figure, centred on the overlap.
+  // The figure, its body centred on the line the client and the mark sit on. Centring
+  // the whole grid put the lock visibly low: the shackle is hollow, so the weight is
+  // all in the body, which sat two rows under that line.
   const fw = LOCK[0].length;
-  const fh = LOCK.length;
-  const fig = (i, j) => LOCK[j + Math.floor(fh / 2)]?.[i + Math.floor(fw / 2)] === 'X';
+  const LIFT = 2; // rows
+  const fig = (i, j) => LOCK[j + Math.floor(LOCK.length / 2) + LIFT]?.[i + Math.floor(fw / 2)] === 'X';
 
   const squares = [];
   const dots = [];
