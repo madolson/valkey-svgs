@@ -215,7 +215,7 @@ right = 0.05 + (textWidth(longest line, 62) + 44) * captionScale / 1920
 | --- | --- | --- |
 | 1.0 | 76% | 56% |
 | 1.25 (`planet-ring`) | 72% | 69% |
-| 1.35 (`pq-lattice-key-*`) | 70.5% | 74% |
+| 1.35 (`pq-d-overlay`) | 70.5% | 74% |
 | 1.5 | 68% | 82%, the narrow crop's edge |
 
 How to compose for both:
@@ -225,8 +225,10 @@ How to compose for both:
 - Put the heavy end (the mark, a bow, a panel) on the right, where the blocks never reach.
 - Keep everything that carries meaning above the title's top edge at your scale. Lanes, a field
   and glow may run behind the blocks; they are opaque.
-- An axis a little above the middle (42% in `pq-lattice-key`) still reads as centred on the
-  plain copy and leaves room for a 1.35 title.
+- Centre the motif in the frame anyway, and centre the focal figure in its container by its
+  box. `pq-d-overlay` drawn a little high to make room for the title, and then with its padlock
+  lifted toward its weight, read as "off by a lot" both times. Centred, its padlock clears a
+  1.35 title by about 45px.
 - Look at `images/<t>.webp` and `images/plain/<t>.webp` full-frame as well as the crops. The
   first shows a collision; the second shows a lopsided or top-heavy composition.
 
@@ -256,9 +258,9 @@ If `~/bin/vblind` is not installed, spawn one fresh subagent per image with only
 Copy the crop to a neutral name first (`/tmp/blind-<round>/x.png`): `pq-kex-swap-narrow.png`
 tells the reader the topic. One agent per image, so one caption cannot steer the next.
 
-A detail that needs domain knowledge always reads as texture. Six readers of `pq-lattice-key-*`
-called the lattice "decorative dotted fill"; none got post-quantum from it. That is fine for
-detail, but such a detail can never be the sentence.
+A detail that needs domain knowledge always reads as texture. Six readers of the rejected
+`pq-lattice-key-*` called the lattice "decorative dotted fill"; none got post-quantum from it. That
+is fine for detail, but such a detail can never be the sentence.
 
 ## Traps that have actually cost work
 

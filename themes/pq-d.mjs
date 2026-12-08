@@ -1,10 +1,10 @@
-import { C, dot, mark, n } from '../lib/core.mjs';
+import { C, mark, n } from '../lib/core.mjs';
 
 // ------------------------------------------- a shared secret, without drawing a key
 //
 // Key exchange leaves the client and the server holding one secret built from both
-// of their contributions, and the secret itself never crosses the wire. These draw
-// that agreement with no key glyph, which is what separates them from `pq-kex-*`.
+// of their contributions, and the secret itself never crosses the wire. This draws
+// that agreement with no key glyph; the keys tried first are in the README's Rejected.
 
 const TITLE = 'Secure your Valkey clients with Post Quantum Cryptography';
 
@@ -21,8 +21,7 @@ const LOCK = [
   'XXXXXXXXX',
 ];
 
-// The client: an application window with a prompt in it, copied from
-// `pq-key-exchange` so the client is the same glyph across this post's banners.
+// The client: an application window with a prompt in it.
 function client(cx, cy, color = C.cyanLt) {
   const w = 116;
   const h = 88;
@@ -114,46 +113,6 @@ function overlay(r) {
   ].join('\n');
 }
 
-// B. Idea: the client and the server reach the same secret by different routes.
-// Focal: the one lit point both routes arrive at.
-// The routes start apart and both arrive at the point from below, so neither reads as
-// running through it to the other side. They differ in shape, not colour: one climbs
-// in right-angled steps, the other winds. With the client and the mark drawn at the
-// starts it blind-read as one path from the client over the point down to the server;
-// with two winding routes, as "a path routed through one central hub".
-function converge() {
-  const A = [960, 250];
-  const sw = 9;
-  const L0 = [560, 655];
-  const steps = [[0, -45], [90, 0], [0, -90], [100, 0], [0, -80], [110, 0], [0, -90], [100, 0], [0, -100]];
-  let [x, y] = L0;
-  let stepped = `M ${x} ${y}`;
-  for (const [dx, dy] of steps) {
-    x += dx;
-    y += dy;
-    stepped += ` L ${x} ${y}`;
-  }
-  const R0 = [1360, 655];
-  const winding =
-    `M ${R0[0]} ${R0[1]} C ${R0[0]} ${R0[1] - 130} 1190 590 1190 480 ` +
-    `S 1040 420 1040 335 S ${A[0]} ${A[1] + 60} ${A[0]} ${A[1]}`;
-  const route = (d) =>
-    `<path d="${d}" fill="none" stroke="${C.cyanLt}" stroke-width="${sw * 2.6}" opacity="0.22" filter="url(#blur8)" stroke-linejoin="round" stroke-linecap="round"/>` +
-    `<path d="${d}" fill="none" stroke="${C.cyanLt}" stroke-width="${sw}" opacity="0.75" stroke-linejoin="round" stroke-linecap="round"/>`;
-  const start = ([sx, sy]) =>
-    `<circle cx="${sx}" cy="${sy}" r="20" fill="${C.ink}" stroke="${C.cyanLt}" stroke-width="${sw}" stroke-opacity="0.9"/>`;
-
-  return [
-    `  <circle cx="${A[0]}" cy="${A[1]}" r="230" fill="url(#h-mint)" opacity="0.5"/>`,
-    `  ${route(stepped)}`,
-    `  ${route(winding)}`,
-    `  ${start(L0)}${start(R0)}`,
-    `  ${dot(A[0], A[1], 30, C.mint, 'mint', 1, 4)}`,
-    `  <circle cx="${A[0]}" cy="${A[1]}" r="52" fill="none" stroke="${C.mint}" stroke-width="6" opacity="0.8"/>`,
-  ].join('\n');
-}
-
 export const themes = [
   { name: 'pq-d-overlay', order: 75, seed: 92401, zoom: 1.25, center: [960, 540], captionScale: 1.35, title: TITLE, desc: 'Two overlapping circles, the left holding an application window among scattered hollow blue squares and the right holding the white Valkey hexagon mark among scattered blue dots, with a bright green padlock filling the overlap, each of its cells a square and a dot together, representing a client and a server sharing one secret that exists only where their contributions overlap.', art: overlay, motif: 'Two noise discs, client and server, whose overlap holds a padlock', use: 'Post-quantum key exchange, shared secrets, client security' },
-  { name: 'pq-d-converge', order: 76, seed: 92431, zoom: 1.3, center: [960, 540], captionScale: 1.35, title: TITLE, desc: 'Two glowing blue routes climbing from two small hollow start points at the lower left and the lower right to one bright green ringed point at the top centre, the left route in right-angled steps and the right one winding, representing a client and a server reaching the same secret by different routes.', art: converge, motif: 'Two different routes from two starts arriving at one point', use: 'Post-quantum key exchange, shared secrets, client security' },
 ];

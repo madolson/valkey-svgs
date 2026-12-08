@@ -660,6 +660,23 @@ pq-d-slats                    — a padlock assembled from alternating rows read
 Putting the client and the mark at the two ends of a line turns almost any figure into a pipeline
 or a hub. Only the overlap kept them reading as two parties sharing one thing.
 
+Final pick, 2026-12-07: `pq-d-overlay`. Everything else from both rounds was dropped at review:
+
+```
+pq-kex-swap               — borderline: readers said "a pair" or "a rotation" as often as "an exchange"
+pq-kex-mirror             — read every time, but keys are the literal picture of a key exchange; the overlay says it without one
+pq-lattice-key (six)      — every reader called the lattice "decorative fill", so it said "a key with the logo" and nothing post-quantum
+pq-a-tunnel               — passed twice, but sat high and left the lower half of the plain copy empty
+pq-a-shell                — borderline: one reader of two got "the inner ring holds"
+pq-b-locked               — passed as "secured access", but a hub diagram with stock padlocks
+pq-b-sealed               — passed as "secure delivery", but reads as email
+pq-c-bounce               — passed on one reader, and filled half the frame's height
+pq-c-no-signal            — passed on the third read, and filled half the frame's height
+pq-d-converge             — matched its sentence, but generic
+pq-d-overlay / lifted     — the padlock lifted two rows to put its body on the icons' line read as "off by a lot"; centred by its box in the overlap, it reads as centred
+pq-d-overlay / on the rim — noise squares and dots straddling the circles' outlines; they now keep their own reach plus 8px clear
+```
+
 ## Licence
 
 Code and generated artwork are Apache-2.0. See [LICENSE](LICENSE).
